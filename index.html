@@ -179,7 +179,7 @@ cards.forEach((c,i)=>{const k=c.dataset.f,[t,d,l]=F[k];
 let at=0;const dlg=$('dlg'),pl=$('pl'),bg=$('bg');
 function open(i){at=(i+order.length)%order.length;const k=order[at];pl.poster=`ph/${k}.jpg`;pl.src=`hd/${k}.mp4`;$('nm').textContent=F[k][0];pl.style.maxHeight=k==='horse'?'700px':'';if(!dlg.open)dlg.showModal();bg.pause();pl.play().catch(()=>{})}
 $('next').onclick=()=>open(at+1);$('prev').onclick=()=>open(at-1);$('x').onclick=()=>dlg.close();
-dlg.addEventListener('close',()=>{pl.pause();pl.removeAttribute('src');pl.load();go()});
+dlg.addEventListener('close',()=>{if(dlg.open)return;pl.pause();pl.removeAttribute('src');pl.load();go()});
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 function go(){if(!calm)bg.play().catch(()=>{})}
 if(!calm)bg.src=matchMedia('(max-width:700px)').matches?'hd/hero_tall.mp4':'hd/hero_wide.mp4';
