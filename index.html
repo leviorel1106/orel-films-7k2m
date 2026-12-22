@@ -29,7 +29,7 @@ header img{height:38px;width:auto}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:999px;background:var(--cream);color:#111418;font-weight:600;font-size:17px;text-decoration:none;transition:background .2s}
 .btn:hover{background:#fff}
 .btn.sm{min-height:44px;padding:0 20px;font-size:15px}
-.hero{position:relative;height:min(100svh,920px);min-height:580px;overflow:hidden;display:flex;align-items:flex-end;background:#0c0d10 url(ph/hero_wide.jpg) center/cover}
+.hero{position:relative;height:min(100svh,920px);min-height:580px;overflow:hidden;display:flex;align-items:flex-end;background:#0c0d10 url(ph/hero_wide_2.jpg) center/cover}
 .hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,13,16,.45) 0,rgba(12,13,16,0) 16%,rgba(12,13,16,0) 48%,rgba(12,13,16,.72) 82%,#0c0d10 100%)}
 .hero .in{position:relative;z-index:2;width:100%;padding-bottom:clamp(28px,5vw,60px)}
@@ -78,7 +78,7 @@ dialog video{width:100%;height:100%;object-fit:contain;align-self:center}
 .ctl button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #3b3d40;background:none;color:var(--ink);font:500 15px Rubik,Arial,sans-serif;cursor:pointer}
 .ctl button:hover{background:#24272c}
 @media(max-width:700px){
- .hero{background-image:url(ph/hero_tall.jpg);height:92svh}
+ .hero{background-image:url(ph/hero_tall_2.jpg);height:92svh}
  header img{height:32px}
  .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px;margin-bottom:24px}
  .mix{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:dense;gap:24px 12px}.mix .row{display:contents}
@@ -108,7 +108,7 @@ dialog video{width:100%;height:100%;object-fit:contain;align-self:center}
 <section id="perfume">
   <div class="row">
     <div class="side"><h2>בושם</h2><p>AILLEURS הוא מותג שהמצאתי. בקבוק אחד, דוגמנית אחת ושני סרטים שונים: אחד כולו שמש, והשני מתחיל בגשם.</p></div>
-    <button class="film" data-f="perfume_sun"></button>
+    <button class="film" data-f="perfume_sun_2"></button>
     <button class="film" data-f="perfume_bus"></button>
   </div>
 </section>
@@ -116,7 +116,7 @@ dialog video{width:100%;height:100%;object-fit:contain;align-self:center}
 <section id="fashion">
   <div class="sh"><h2>אופנה</h2><p>כל סרט בשפת צילום אחרת, מאור שקיעה ועד אולפן לבן.</p></div>
   <div class="mix">
-  <div class="row"><button class="film" data-f="horse"></button><button class="film w" data-f="natali"></button></div>
+  <div class="row"><button class="film" data-f="horse_2"></button><button class="film w" data-f="natali"></button></div>
   <div class="row"><button class="film" data-f="fur-paris"></button><button class="film" data-f="alo"></button><button class="film" data-f="rolex"></button><button class="film" data-f="coats-asmr"></button></div>
   <div class="row"><button class="film w" data-f="ck-wide"></button><button class="film" data-f="fan-blade"></button></div>
   </div>
@@ -131,7 +131,7 @@ dialog video{width:100%;height:100%;object-fit:contain;align-self:center}
 <section id="homes">
   <div class="row">
     <button class="film" data-f="villa"></button>
-    <button class="film" data-f="jerusalem"></button>
+    <button class="film" data-f="jerusalem_2"></button>
     <div class="side"><h2>נדל״ן</h2><p>לא סיור בחדרים. שני סיפורים על האנשים שיגורו שם, ועל האור בשעה שהם מתיישבים לשולחן.</p></div>
   </div>
 </section>
@@ -151,9 +151,9 @@ dialog video{width:100%;height:100%;object-fit:contain;align-self:center}
 <script>
 {
 const F={
- perfume_sun:['ים, דיונה, רחוב','שמש נמוכה, קלוז־אפים על העור והבקבוק על החול.','0:21'],
+ perfume_sun_2:['ים, דיונה, רחוב','שמש נמוכה, קלוז־אפים על העור והבקבוק על החול.','0:21'],
  perfume_bus:['תחנת האוטובוס','ערב גשום, התזה אחת, והיא על צוק מול הים.','0:24'],
- horse:['היא והסוס','אור רך על החוף, חולצה לבנה ועגילים מקרוב.','0:16'],
+ horse_2:['היא והסוס','אור רך על החוף, חולצה לבנה ועגילים מקרוב.','0:16'],
  natali:['המדבר שלה','סרט אופנה רחב בצבעים של פילם ישן.','0:30'],
  'fur-paris':['דלת עץ בפריז','סט פרווה באור שקיעה, כאילו חברה מצלמת.','0:12'],
  alo:['סט אחד, מגרש אחד','בגדי ספורט על מגרש חמרה, אחר הצהריים.','0:11'],
@@ -170,19 +170,19 @@ const F={
  'look-bright':['יום בהיר','גופייה לבנה ושרשרת אבני חן.','0:15'],
  'model-nova':['צחוק','שרשרת ועגילים בתנועה, ביום בהיר.','0:09'],
  villa:['הווילה על המצוק','קיסריה, בריכה, שולחן ארוך ושקיעה.','0:32'],
- jerusalem:['השולחן של אמא','ארוחת שישי ראשונה בדירה בירושלים.','0:32']
+ jerusalem_2:['השולחן של אמא','ארוחת שישי ראשונה בדירה בירושלים.','0:32']
 };
 const $=id=>document.getElementById(id),cards=[...document.querySelectorAll('.film')],order=cards.map(c=>c.dataset.f);
 cards.forEach((c,i)=>{const k=c.dataset.f,[t,d,l]=F[k];
  c.innerHTML=`<span class="pic"><img src="ph/${k}.jpg" alt="" ${i>2?'loading="lazy"':''}><span class="play"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 1.5v17l15-8.5z"/></svg></span><span class="len">${l}</span></span><b>${t}</b><i>${d}</i>`;
  c.setAttribute('aria-label','לנגן: '+t);c.onclick=()=>open(i)});
 let at=0;const dlg=$('dlg'),pl=$('pl'),bg=$('bg');
-function open(i){at=(i+order.length)%order.length;const k=order[at];pl.poster=`ph/${k}.jpg`;pl.src=`hd/${k}.mp4`;$('nm').textContent=F[k][0];pl.style.maxHeight=k==='horse'?'700px':'';if(!dlg.open)dlg.showModal();bg.pause();pl.play().catch(()=>{})}
+function open(i){at=(i+order.length)%order.length;const k=order[at];pl.poster=`ph/${k}.jpg`;pl.src=`hd/${k}.mp4`;$('nm').textContent=F[k][0];if(!dlg.open)dlg.showModal();bg.pause();pl.play().catch(()=>{})}
 $('next').onclick=()=>open(at+1);$('prev').onclick=()=>open(at-1);$('x').onclick=()=>dlg.close();
 dlg.addEventListener('close',()=>{if(dlg.open)return;pl.pause();pl.removeAttribute('src');pl.load();go()});
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 function go(){if(!calm)bg.play().catch(()=>{})}
-if(!calm)bg.src=matchMedia('(max-width:700px)').matches?'hd/hero_tall.mp4':'hd/hero_wide.mp4';
+if(!calm)bg.src=matchMedia('(max-width:700px)').matches?'hd/hero_tall_2.mp4':'hd/hero_wide_2.mp4';
 go();
 }
 </script>
