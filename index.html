@@ -29,9 +29,9 @@ header img{height:38px;width:auto}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:999px;background:var(--cream);color:#111418;font-weight:600;font-size:17px;text-decoration:none;transition:background .2s}
 .btn:hover{background:#fff}
 .btn.sm{min-height:44px;padding:0 20px;font-size:15px}
-.hero{position:relative;height:min(100svh,920px);min-height:580px;overflow:hidden;display:flex;align-items:flex-end;background:#0c0d10 url(p/hero_wide.jpg) center/cover}
+.hero{position:relative;height:min(100svh,920px);min-height:580px;overflow:hidden;display:flex;align-items:flex-end;background:#0c0d10 url(ph/hero_wide.jpg) center/cover}
 .hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,13,16,.62) 0,rgba(12,13,16,0) 24%,rgba(12,13,16,0) 38%,rgba(12,13,16,.82) 76%,#0c0d10 100%)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,13,16,.45) 0,rgba(12,13,16,0) 16%,rgba(12,13,16,0) 48%,rgba(12,13,16,.72) 82%,#0c0d10 100%)}
 .hero .in{position:relative;z-index:2;width:100%;padding-bottom:clamp(28px,5vw,60px)}
 h1{margin:0;font-weight:900;font-size:clamp(38px,8vw,104px);line-height:1;letter-spacing:-.02em}
 h1 span,h2 em{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;font-style:normal}
@@ -55,7 +55,7 @@ h2{margin:0;font-weight:800;font-size:clamp(36px,5.4vw,68px);line-height:1.04;le
 .w .pic{aspect-ratio:16/9}
 .pic img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
 .film:hover .pic img{transform:scale(1.035)}
-.pic::after{content:"";position:absolute;inset:auto 0 0;height:30%;background:linear-gradient(transparent,rgba(0,0,0,.55))}
+.pic::after{content:"";position:absolute;inset:auto 0 0;height:20%;background:linear-gradient(transparent,rgba(0,0,0,.4))}
 .play,.len{z-index:1}
 .play{position:absolute;inset-inline-start:14px;bottom:14px;width:48px;height:48px;border-radius:50%;background:var(--cream);display:grid;place-items:center}
 .play svg{width:18px;height:18px;fill:#111418;margin-left:3px}
@@ -72,13 +72,13 @@ h2{margin:0;font-weight:800;font-size:clamp(36px,5.4vw,68px);line-height:1.04;le
 footer{padding-block:24px calc(24px + env(safe-area-inset-bottom,0px));color:var(--muted);font-size:14px;text-align:center}
 dialog{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#07080a;color:var(--ink)}
 dialog[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}
-dialog video{width:100%;height:100%;object-fit:contain}
+dialog video{width:100%;height:100%;object-fit:contain;align-self:center}
 .ctl{display:flex;align-items:center;gap:10px;padding:12px max(16px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
 .ctl span{flex:1;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ctl button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #3b3d40;background:none;color:var(--ink);font:500 15px Rubik,Arial,sans-serif;cursor:pointer}
 .ctl button:hover{background:#24272c}
 @media(max-width:700px){
- .hero{background-image:url(p/hero_tall.jpg);height:92svh}
+ .hero{background-image:url(ph/hero_tall.jpg);height:92svh}
  header img{height:32px}
  .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px;margin-bottom:24px}
  .mix{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:dense;gap:24px 12px}.mix .row{display:contents}
@@ -174,15 +174,15 @@ const F={
 };
 const $=id=>document.getElementById(id),cards=[...document.querySelectorAll('.film')],order=cards.map(c=>c.dataset.f);
 cards.forEach((c,i)=>{const k=c.dataset.f,[t,d,l]=F[k];
- c.innerHTML=`<span class="pic"><img src="p/${k}.jpg" alt="" ${i>2?'loading="lazy"':''}><span class="play"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 1.5v17l15-8.5z"/></svg></span><span class="len">${l}</span></span><b>${t}</b><i>${d}</i>`;
+ c.innerHTML=`<span class="pic"><img src="ph/${k}.jpg" alt="" ${i>2?'loading="lazy"':''}><span class="play"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 1.5v17l15-8.5z"/></svg></span><span class="len">${l}</span></span><b>${t}</b><i>${d}</i>`;
  c.setAttribute('aria-label','לנגן: '+t);c.onclick=()=>open(i)});
 let at=0;const dlg=$('dlg'),pl=$('pl'),bg=$('bg');
-function open(i){at=(i+order.length)%order.length;const k=order[at];pl.poster=`p/${k}.jpg`;pl.src=`v/${k}.mp4`;$('nm').textContent=F[k][0];if(!dlg.open)dlg.showModal();bg.pause();pl.play().catch(()=>{})}
+function open(i){at=(i+order.length)%order.length;const k=order[at];pl.poster=`ph/${k}.jpg`;pl.src=`hd/${k}.mp4`;$('nm').textContent=F[k][0];pl.style.maxHeight=k==='horse'?'700px':'';if(!dlg.open)dlg.showModal();bg.pause();pl.play().catch(()=>{})}
 $('next').onclick=()=>open(at+1);$('prev').onclick=()=>open(at-1);$('x').onclick=()=>dlg.close();
 dlg.addEventListener('close',()=>{pl.pause();pl.removeAttribute('src');pl.load();go()});
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 function go(){if(!calm)bg.play().catch(()=>{})}
-if(!calm)bg.src=matchMedia('(max-width:700px)').matches?'v/hero_tall.mp4':'v/hero_wide2.mp4';
+if(!calm)bg.src=matchMedia('(max-width:700px)').matches?'hd/hero_tall.mp4':'hd/hero_wide.mp4';
 go();
 }
 </script>
